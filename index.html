@@ -8,6 +8,7 @@
 <title>SafeHer - Women Safety SOS</title>
 
 <style>
+
 * {
     box-sizing: border-box;
     margin: 0;
@@ -16,13 +17,21 @@
 }
 
 body {
-    background: linear-gradient(135deg, #14001f, #3b073e, #09001a);
-    color: white;
+    background: linear-gradient(
+        135deg,
+        #fff5f8,
+        #ffe4ec,
+        #fce7f3,
+        #f5eaff
+    );
+    color: #352033;
     min-height: 100vh;
 }
 
+/* HEADER */
+
 header {
-    background: rgba(0,0,0,0.35);
+    background: rgba(255,255,255,0.85);
     padding: 18px 25px;
     display: flex;
     justify-content: space-between;
@@ -30,24 +39,30 @@ header {
     position: sticky;
     top: 0;
     z-index: 100;
-    backdrop-filter: blur(10px);
+    backdrop-filter: blur(15px);
+    box-shadow: 0 4px 20px rgba(190,80,130,0.10);
 }
 
 .logo {
     font-size: 25px;
     font-weight: bold;
+    color: #8e2459;
 }
 
 .logo span {
-    color: #ff4d6d;
+    color: #f04482;
 }
 
 .status {
     padding: 8px 14px;
     border-radius: 20px;
-    background: #1d8f4e;
+    background: #d9fbe5;
+    color: #167b43;
     font-size: 13px;
+    font-weight: bold;
 }
+
+/* MAIN CONTAINER */
 
 .container {
     width: 95%;
@@ -64,17 +79,22 @@ header {
 .hero h1 {
     font-size: 38px;
     margin-bottom: 10px;
+    color: #a52c65;
 }
 
 .hero p {
-    color: #ddd;
+    color: #76586d;
     font-size: 16px;
+    line-height: 1.6;
 }
+
+/* ALERT */
 
 .alert-box {
     display: none;
-    background: #b00020;
-    border: 2px solid #ff6683;
+    background: #ffe0e8;
+    color: #b00036;
+    border: 2px solid #ff6b91;
     padding: 20px;
     border-radius: 15px;
     text-align: center;
@@ -88,34 +108,38 @@ header {
 
 @keyframes flash {
     50% {
-        opacity: 0.55;
+        opacity: 0.65;
     }
 }
 
+/* SOS CARD */
+
 .sos-card {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.12);
+    background: rgba(255,255,255,0.85);
+    border: 1px solid #ffd3e2;
     border-radius: 25px;
     padding: 35px;
     text-align: center;
     margin-bottom: 25px;
-    box-shadow: 0 15px 40px rgba(0,0,0,0.35);
+    box-shadow: 0 12px 35px rgba(190,80,130,0.12);
 }
+
+/* SOS BUTTON */
 
 .sos-button {
     width: 210px;
     height: 210px;
     border-radius: 50%;
-    border: 12px solid rgba(255,255,255,0.15);
-    background: #e60039;
+    border: 12px solid #ffd1df;
+    background: linear-gradient(145deg,#ff477e,#e60050);
     color: white;
     font-size: 35px;
     font-weight: bold;
     cursor: pointer;
 
     box-shadow:
-        0 0 0 15px rgba(230,0,57,0.15),
-        0 0 60px rgba(230,0,57,0.7);
+        0 0 0 15px rgba(255,71,126,0.10),
+        0 0 50px rgba(255,71,126,0.35);
 
     transition: 0.2s;
 }
@@ -135,42 +159,52 @@ header {
 @keyframes sosPulse {
     0% {
         box-shadow:
-        0 0 0 15px rgba(230,0,57,0.2),
-        0 0 60px rgba(230,0,57,0.8);
+        0 0 0 15px rgba(230,0,57,0.15),
+        0 0 50px rgba(230,0,57,0.35);
     }
 
     50% {
         box-shadow:
         0 0 0 35px rgba(230,0,57,0.05),
-        0 0 100px rgba(230,0,57,1);
+        0 0 90px rgba(230,0,57,0.5);
     }
 
-     100% {
+    100% {
         box-shadow:
-        0 0 0 15px rgba(230,0,57,0.2),
-        0 0 60px rgba(230,0,57,0.8);
+        0 0 0 15px rgba(230,0,57,0.15),
+        0 0 50px rgba(230,0,57,0.35);
     }
 }
+
+/* SOS INFORMATION */
 
 .sos-info {
     margin-top: 25px;
 }
 
 .sos-info h2 {
-    color: #ff6683;
+    color: #e83e79;
     margin-bottom: 8px;
+}
+
+.sos-info p {
+    color: #76586d;
+    line-height: 1.6;
 }
 
 .countdown {
     display: none;
     font-size: 20px;
-    color: #ffccd5;
+    color: #c62861;
     margin-top: 15px;
+    font-weight: bold;
 }
 
 .countdown.show {
     display: block;
 }
+
+/* GRID */
 
 .grid {
     display: grid;
@@ -178,26 +212,33 @@ header {
     gap: 20px;
 }
 
+/* CARDS */
+
 .card {
-    background: rgba(255,255,255,0.08);
-    border: 1px solid rgba(255,255,255,0.1);
+    background: rgba(255,255,255,0.88);
+    border: 1px solid #f8d2e2;
     border-radius: 20px;
     padding: 22px;
+    box-shadow: 0 8px 25px rgba(190,80,130,0.09);
 }
 
 .card h2 {
+    color: #a52c65;
     margin-bottom: 15px;
     font-size: 21px;
 }
 
 .card p {
-    color: #ccc;
+    color: #76586d;
     margin-bottom: 12px;
     line-height: 1.5;
 }
 
+/* LOCATION BOX */
+
 .location-box {
-    background: rgba(0,0,0,0.25);
+    background: #fff2f7;
+    border: 1px solid #f9d5e5;
     border-radius: 15px;
     padding: 15px;
     margin-top: 10px;
@@ -208,14 +249,17 @@ header {
 }
 
 .location-label {
-    color: #aaa;
+    color: #a17c91;
     font-size: 13px;
 }
 
 .location-value {
+    color: #71334f;
     font-weight: bold;
     word-break: break-word;
 }
+
+/* BUTTONS */
 
 button,
 input {
@@ -230,37 +274,45 @@ input {
     cursor: pointer;
     font-weight: bold;
     margin-top: 8px;
+    transition: 0.2s;
+}
+
+.action-button:hover {
+    transform: translateY(-2px);
+    filter: brightness(0.96);
 }
 
 .location-btn {
-    background: #4285f4;
+    background: #538df4;
     color: white;
 }
 
 .share-btn {
-    background: #25d366;
+    background: #25c875;
     color: white;
 }
 
 .sms-btn {
-    background: #1565c0;
+    background: #3285d8;
     color: white;
 }
 
 .copy-btn {
-    background: #673ab7;
+    background: #9064d8;
     color: white;
 }
 
 .call-btn {
-    background: #ff9800;
+    background: #ff9c38;
     color: white;
 }
 
 .stop-btn {
-    background: #555;
+    background: #8c526d;
     color: white;
 }
+
+/* CONTACT FORM */
 
 .contact-form {
     display: grid;
@@ -272,37 +324,50 @@ input {
 .contact-form input {
     padding: 12px;
     border-radius: 10px;
-    border: none;
+    border: 1px solid #f2c5d9;
     outline: none;
+    background: #fffafd;
+    color: #542a40;
+}
+
+.contact-form input:focus {
+    border-color: #ed6c9b;
+    box-shadow: 0 0 0 3px rgba(237,108,155,0.12);
 }
 
 .add-btn {
     padding: 12px 18px;
     border: none;
     border-radius: 10px;
-    background: #ff4d6d;
+    background: #ed4f87;
     color: white;
     cursor: pointer;
 }
+
+/* CONTACT LIST */
 
 .contact {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: rgba(0,0,0,0.25);
+    background: #fff1f6;
+    border: 1px solid #f7d3e1;
     padding: 12px;
     border-radius: 12px;
     margin-bottom: 8px;
+    color: #71334f;
 }
 
 .delete-contact {
-    background: #d50035;
+    background: #e83e64;
     color: white;
     border: none;
     padding: 7px 10px;
     border-radius: 8px;
     cursor: pointer;
 }
+
+/* MONITORING SWITCH */
 
 .surrounding {
     display: flex;
@@ -313,7 +378,7 @@ input {
 .switch {
     width: 55px;
     height: 30px;
-    background: #555;
+    background: #c9b9c3;
     border-radius: 30px;
     cursor: pointer;
     padding: 4px;
@@ -328,31 +393,39 @@ input {
 }
 
 .switch.active {
-    background: #ff4d6d;
+    background: #ec5990;
 }
 
 .switch.active .switch-circle {
     transform: translateX(25px);
 }
 
+/* SMS STATUS */
+
 .sms-status-box {
-    background: rgba(0,0,0,0.3);
+    background: #fff1f6;
+    border: 1px solid #f7d3e1;
     border-radius: 12px;
     padding: 12px;
     margin-top: 12px;
     font-size: 13px;
+    color: #76586d;
 }
 
 .sms-status-box b {
-    color: #66ff99;
+    color: #18874d;
 }
+
+/* FOOTER */
 
 footer {
     text-align: center;
-    color: #aaa;
+    color: #956d82;
     padding: 25px;
     font-size: 13px;
 }
+
+/* MOBILE RESPONSIVE */
 
 @media(max-width: 750px) {
 
@@ -381,6 +454,21 @@ footer {
     header {
         padding: 15px;
     }
+}
+/* ALWAYS SILENT SOS COUNTDOWN */
+
+.countdown {
+    display: none;
+    font-size: 22px;
+    color: #c62861;
+    margin-top: 18px;
+    font-weight: bold;
+    animation: none !important;
+}
+
+.countdown.show {
+    display: block;
+    animation: none !important;
 }
 </style>
 </head>
@@ -447,7 +535,7 @@ footer {
 
         <p>
             Press SOS during an emergency. After the countdown,
-            the alarm sounds and SafeHer prepares emergency
+            the alarm silent and SafeHer prepares emergency
             SMS and WhatsApp alerts using the saved contacts
             and available GPS location.
         </p>
@@ -465,6 +553,7 @@ footer {
 </section>
 
 <div class="grid">
+    
 
 <!-- LOCATION -->
 
@@ -636,24 +725,19 @@ footer {
 
 </section>
 
-<!-- MONITORING -->
-
 <section class="card">
 
     <div class="surrounding">
 
         <div>
-
             <h2>🛡️ Safety Monitoring</h2>
-
-            <p>
-                Enable shake detection and location monitoring.
+            <p id="monitorStatus">
+                Initializing safety monitoring...
             </p>
-
         </div>
 
         <div
-            class="switch"
+            class="switch active"
             id="monitorSwitch"
             onclick="toggleMonitoring()">
 
@@ -667,33 +751,29 @@ footer {
 
         <p>
             📳 <b>Shake Detection:</b>
-            Strong phone movement can start the SOS countdown.
+            <span id="shakeStatus">Initializing...</span>
         </p>
 
         <p>
-            🔊 <b>SOS Alarm:</b>
-            The alarm starts after SOS activation.
+            📍 <b>GPS Monitoring:</b>
+            <span id="gpsMonitorStatus">Waiting...</span>
         </p>
 
         <p>
-            📍 <b>GPS:</b>
-            Current location can be added to the emergency
-            message.
-        </p>
-
-        <p>
-            📱 <b>SMS:</b>
-            The phone's SMS application can be opened with
-            the emergency message.
-        </p>
-
-        <p>
-            💬 <b>WhatsApp:</b>
-            WhatsApp can be opened with the emergency message
-            prepared.
+            🛡️ <b>Protection:</b>
+            <span id="protectionStatus">Starting...</span>
         </p>
 
     </div>
+
+    <button
+        class="action-button location-btn"
+        id="motionPermissionButton"
+        onclick="enableSafetyMonitoring()">
+
+        Enable Motion Detection
+
+    </button>
 
 </section>
 
@@ -1111,7 +1191,7 @@ function activateSOS() {
     document.getElementById(
         "alertMessage"
     ).innerText =
-        "🚨 SOS ACTIVE! Alarm started. Getting location and preparing emergency alerts...";
+        "🚨 SOS ACTIVE! Silent emergency mode. Preparing emergency alerts...";
 
     /* Start loud alarm */
 
@@ -1188,7 +1268,7 @@ function requestLatestLocationForSOS() {
     updateEmergencyMessage();
 
     document.getElementById("alertMessage").innerText =
-        "🚨 SOS ACTIVE! Alarm is sounding. Sending emergency alerts...";
+        "🚨 SOS ACTIVE! Alarm is silent. Sending emergency alerts...";
 
     // Automatically send through secure server
     sendAutomaticEmergencyAlert();
@@ -1443,7 +1523,7 @@ function prepareEmergencyAlerts() {
     updateEmergencyMessage();
 
     document.getElementById("alertMessage").innerText =
-        "🚨 SOS ACTIVE! Alarm is sounding. Sending emergency alerts...";
+        "🚨 SOS ACTIVE! Alarm is silent. Sending emergency alerts...";
 
     /*
        Send automatically through the secure server.
@@ -1606,7 +1686,7 @@ async function sendAutomaticEmergencyAlert() {
 
 
         document.getElementById("alertMessage").innerText =
-            "🚨 SOS ACTIVE! Alarm is sounding, but automatic SMS delivery failed.";
+            "🚨 SOS ACTIVE! Alarm is silent, but automatic SMS delivery failed.";
 
 
         /*
@@ -2104,79 +2184,6 @@ function copyEmergencyMessage() {
     }
 }
 
-
-/* =====================================================
-   SOS ALARM
-===================================================== */
-
-function startAlarm() {
-
-    try {
-
-        const AudioContext =
-            window.AudioContext ||
-            window.webkitAudioContext;
-
-        if (!AudioContext) {
-            return;
-        }
-
-        audioContext =
-            new AudioContext();
-
-        oscillator =
-            audioContext.createOscillator();
-
-        gainNode =
-            audioContext.createGain();
-
-        oscillator.type =
-            "sawtooth";
-
-        oscillator.frequency.value =
-            900;
-
-        gainNode.gain.value =
-            0.35;
-
-        oscillator.connect(
-            gainNode
-        );
-
-        gainNode.connect(
-            audioContext.destination
-        );
-
-        oscillator.start();
-
-        let direction = 1;
-
-        alarmPulseTimer =
-            setInterval(function() {
-
-                if (!oscillator) {
-                    return;
-                }
-
-                oscillator.frequency.value =
-                    direction === 1
-                        ? 1100
-                        : 650;
-
-                direction *= -1;
-
-            }, 350);
-
-    } catch (error) {
-
-        console.log(
-            "Audio error:",
-            error
-        );
-    }
-}
-
-
 /* =====================================================
    STOP ALARM
 ===================================================== */
@@ -2644,7 +2651,7 @@ if ("DeviceMotionEvent" in window) {
 }
 
 </script>
-<script src="server.js"></script> 
+
 <script>
       <!-- Your existing SafeHer HTML content -->
 
@@ -2696,7 +2703,7 @@ async function sendSafeHerSOS(latitude, longitude) {
 // Call after your existing SOS countdown and
 // location retrieval, once the user confirms SOS.
 </script>
-<script src="server.js"></script>
+<script src=server.js></script>
 
 </body>
 </html>
