@@ -2184,6 +2184,56 @@ function copyEmergencyMessage() {
     }
 }
 
+
+/* =====================================================
+   SOS ALARM
+===================================================== */
+
+function startAlarm() {
+
+    try {
+
+        const AudioContext =
+            window.AudioContext ||
+            window.webkitAudioContext;
+
+        if (!AudioContext) {
+            return;
+        }
+
+        audioContext =
+            new AudioContext();
+
+
+
+        let direction = 1;
+
+        alarmPulseTimer =
+            setInterval(function() {
+
+                if (!oscillator) {
+                    return;
+                }
+
+                oscillator.frequency.value =
+                    direction === 1
+                        ? 1100
+                        : 650;
+
+                direction *= -1;
+
+            }, 350);
+
+    } catch (error) {
+
+        console.log(
+            "Audio error:",
+            error
+        );
+    }
+}
+
+
 /* =====================================================
    STOP ALARM
 ===================================================== */
@@ -2703,6 +2753,7 @@ async function sendSafeHerSOS(latitude, longitude) {
 // Call after your existing SOS countdown and
 // location retrieval, once the user confirms SOS.
 </script>
-<script src=server.js></script>
+<script src="server.js"></script>
+
 </body>
 </html>
