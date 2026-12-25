@@ -886,16 +886,43 @@ function showAuthView(mode) {
 }
 function showDashboardView(session) {
     document.body.className = "dashboard-mode";
-    setText("activeUserBadge", `👤 ${session.name} (+91 ${session.phone})`);
+
+    setText(
+        "activeUserBadge",
+        `👤 ${session.name} (+91 ${session.phone})`
+    );
+
     renderContacts();
     updateEmergencyMessage();
+
+    // Automatically start GPS
     getLocation();
+    startLiveLocation();
+
+    // Automatically activate safety monitoring
+    startAutomaticMonitoring();
 }
 function logout() {
+
+    monitoring = false;
+    motionPermissionGranted = false;
+
+    stopEverything();
+    stopLiveLocation();
+
     localStorage.removeItem(SESSION_KEY);
+
     $("loginForm").reset();
+
+    $("monitorSwitch").classList.remove("active");
+
     showAuthView("login");
-    showMessage("loginMessage", "You have been logged out. Your account is saved.", "success");
+
+    showMessage(
+        "loginMessage",
+        "You have been logged out. Your account is saved.",
+        "success"
+    );
 }
 async function hashPassword(password) {
     if (!window.crypto || !crypto.subtle) throw new Error("Please open this page over HTTPS or localhost.");
@@ -1120,37 +1147,216 @@ function stopEverything() {
 }
 document.addEventListener("keydown", e => { if (e.key === "Escape" && sosState !== "idle") cancelSOS(); });
 
-// ===== MONITORING AND SHAKE =====
-function toggleMonitoring() {
-    monitoring = !monitoring;
-    $("monitorSwitch").classList.toggle("active", monitoring);
-    monitoring ? startLiveLocation() : stopLiveLocation();
-    setText("systemStatus", monitoring ? "🟢 Safety Monitoring ON" : "🟢 System Ready");
-    setText("monitorStatus", monitoring ? "Shake detection & GPS active." : "Safety monitoring paused.");
-    setText("shakeStatus", monitoring ? "Active" : "Standby");
-    setText("protectionStatus", monitoring ? "Armed" : "Paused");
-    if (monitoring) requestMotionPermission();
-}
-async function requestMotionPermission() {
-    try {
-        if (window.DeviceMotionEvent && DeviceMotionEvent.requestPermission) await DeviceMotionEvent.requestPermission();
-    } catch (error) { console.log(error); }
-}
-async function enableSafetyMonitoring() {
-    await requestMotionPermission();
-    if (!monitoring) toggleMonitoring();
-}
-let last = null, lastShake = 0;
-window.addEventListener("devicemotion", e => {
-    const a = e.accelerationIncludingGravity;
-    if (!monitoring || !a) return;
-    const now = Date.now();
-    if (last && now - lastShake > 3000 &&
-        Math.abs(a.x - last.x) + Math.abs(a.y - last.y) + Math.abs(a.z - last.z) > 35) {
-        lastShake = now;
-        startSOS();
+// ===== AUTOMATIC SAFETY MONITORING AND SHAKE DETECTION =====
+
+let last = null;
+let lastShake = 0;
+let motionPermissionGranted = false;
+
+// Automatically initialize monitoring
+async function startAutomaticMonitoring() {
+
+    monitoring = true;
+
+    $("monitorSwitch").classList.add("active");
+
+    setText("systemStatus", "🟢 Safety Monitoring ON");
+    setText("monitorStatus", "Automatic safety monitoring is active.");
+    setText("shakeStatus", "Active");
+    setText("gpsMonitorStatus", "Active");
+    setText("protectionStatus", "Armed");
+
+    startLiveLocation();
+
+    // Check motion sensor support
+    if (!("DeviceMotionEvent" in window)) {
+
+        setText(
+            "shakeStatus",
+            "Motion detection not supported by this browser"
+        );
+
+        setText(
+            "monitorStatus",
+            "GPS monitoring active. Motion detection unavailable."
+        );
+
+        return;
     }
-    last = { x: a.x, y: a.y, z: a.z };
+
+    // Request permission where supported
+    if (typeof DeviceMotionEvent.requestPermission === "function") {
+
+        try {
+
+            const permission =
+                await DeviceMotionEvent.requestPermission();
+
+            if (permission === "granted") {
+
+                motionPermissionGranted = true;
+
+                setText("shakeStatus", "Active");
+                setText("protectionStatus", "Armed");
+
+            } else {
+
+                setText(
+                    "shakeStatus",
+                    "Permission required"
+                );
+
+            }
+
+        } catch (error) {
+
+            console.log("Motion permission:", error);
+
+            setText(
+                "shakeStatus",
+                "Tap Enable Motion Detection"
+            );
+        }
+
+    } else {
+
+        // Android and supported browsers
+        motionPermissionGranted = true;
+
+        setText("shakeStatus", "Active");
+    }
+}
+
+
+// Manual permission fallback for browsers requiring a user gesture
+async function requestMotionPermission() {
+
+    if (!("DeviceMotionEvent" in window)) {
+        alert("Motion detection is not supported by this browser.");
+        return false;
+    }
+
+    if (typeof DeviceMotionEvent.requestPermission === "function") {
+
+        try {
+
+            const permission =
+                await DeviceMotionEvent.requestPermission();
+
+            motionPermissionGranted = permission === "granted";
+
+            if (!motionPermissionGranted) {
+                alert("Please allow motion sensor permission.");
+            }
+
+        } catch (error) {
+
+            console.log(error);
+            motionPermissionGranted = false;
+        }
+
+    } else {
+
+        motionPermissionGranted = true;
+    }
+
+    return motionPermissionGranted;
+}
+
+
+// Enable motion detection button
+async function enableSafetyMonitoring() {
+
+    const granted = await requestMotionPermission();
+
+    if (granted) {
+
+        monitoring = true;
+
+        $("monitorSwitch").classList.add("active");
+
+        startLiveLocation();
+
+        setText("systemStatus", "🟢 Safety Monitoring ON");
+        setText("monitorStatus", "Automatic safety monitoring is active.");
+        setText("shakeStatus", "Active");
+        setText("protectionStatus", "Armed");
+
+        $("motionPermissionButton").textContent =
+            "🟢 Motion Detection Enabled";
+    }
+}
+
+
+// Keep the existing monitoring switch functional
+function toggleMonitoring() {
+
+    monitoring = !monitoring;
+
+    $("monitorSwitch").classList.toggle(
+        "active",
+        monitoring
+    );
+
+    if (monitoring) {
+
+        startLiveLocation();
+
+        setText("systemStatus", "🟢 Safety Monitoring ON");
+        setText("monitorStatus", "Safety monitoring active.");
+        setText("shakeStatus", "Active");
+        setText("protectionStatus", "Armed");
+
+        requestMotionPermission();
+
+    } else {
+
+        // Stop monitoring only when explicitly switched OFF
+        if (sosState === "idle") {
+            stopLiveLocation();
+        }
+
+        setText("systemStatus", "🟡 Safety Monitoring OFF");
+        setText("monitorStatus", "Safety monitoring paused.");
+        setText("shakeStatus", "Standby");
+        setText("protectionStatus", "Paused");
+    }
+}
+
+
+// Detect device shaking
+window.addEventListener("devicemotion", function(event) {
+
+    if (!monitoring || !motionPermissionGranted) return;
+
+    const acceleration = event.accelerationIncludingGravity;
+
+    if (!acceleration) return;
+
+    const now = Date.now();
+
+    if (last && now - lastShake > 3000) {
+
+        const movement =
+            Math.abs(acceleration.x - last.x) +
+            Math.abs(acceleration.y - last.y) +
+            Math.abs(acceleration.z - last.z);
+
+        if (movement > 35) {
+
+            lastShake = now;
+
+            // Activate SOS
+            startSOS();
+        }
+    }
+
+    last = {
+        x: acceleration.x,
+        y: acceleration.y,
+        z: acceleration.z
+    };
+
 });
 
 // ===== CONTACTS, COPY, CALL =====
